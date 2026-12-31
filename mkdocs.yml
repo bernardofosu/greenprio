@@ -1,0 +1,10 @@
+site_name: heat2green
+theme:
+  name: material
+plugins:
+  - search
+  - mkdocstrings
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Usage: usage.md

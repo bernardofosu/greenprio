@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "heat2green"
+version = "0.0.1"
+description = "Grid-based urban heat analysis and green infrastructure prioritisation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Bernard Ofosu"}]
+dependencies = [
+    "numpy",
+    "pandas",
+    "geopandas",
+    "shapely",
+    "pyproj",
+    "rasterio",
+    "rasterstats",
+    "libpysal",
+    "esda",
+    "spreg",
+    "statsmodels",
+    "scikit-learn",
+    "xgboost",
+    "matplotlib",
+    "pyyaml",
+    "typer",
+]
+
+[project.optional-dependencies]
+viz = ["leafmap"]
+gee = ["earthengine-api", "geemap", "geedim", "xee"]
+dev = ["pytest", "ruff", "mkdocs-material", "mkdocstrings[python]"]
+
+[project.scripts]
+pigi = "pigi.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pigi"]
