@@ -35,7 +35,7 @@ gee = ["earthengine-api", "geemap", "geedim", "xee"]
 dev = ["pytest", "ruff", "mkdocs-material", "mkdocstrings[python]"]
 
 [project.scripts]
-pigi = "pigi.cli:main"
+greenprio = "greenprio.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pigi"]
+packages = ["src/greenprio"]

@@ -1,6 +1,6 @@
 # greenprio
 
-Install with `pip install greenprio`, use with `import pigi`.
+Install with `pip install greenprio`, use with `import greenprio`.
 
 Grid-based urban heat analysis and green infrastructure (GI) prioritisation.
 Built alongside my MSc thesis on Greater Accra, Ghana.

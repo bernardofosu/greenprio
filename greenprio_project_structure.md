@@ -1,7 +1,7 @@
 # 🌿 greenprio: project structure and function plan
 
 Install name: `greenprio` (`pip install greenprio`)
-Import name: `pigi` (`import pigi`), the same idea as scikit-learn and sklearn
+Import name: `greenprio` (`import greenprio`), the same name as the install name
 Folder: `D:\greenprio` (created directly on drive D)
 Created by: `create_package_structure.py` (safe to run again, never overwrites files)
 
@@ -13,7 +13,7 @@ The package follows the MSc thesis (Greater Accra, 2016 to 2026), so each module
 
 ```
 greenprio/
-├── src/pigi/                 the package code (what users import)
+├── src/greenprio/                 the package code (what users import)
 │   ├── __init__.py
 │   ├── io.py
 │   ├── area.py
@@ -50,39 +50,39 @@ greenprio/
 ## 🛰️ 2. The path every user follows
 
 ```python
-import pigi
+import greenprio
 
 # 1. Study area: own file OR country / region name
-aoi = pigi.area("accra_boundary.gpkg")
-aoi = pigi.area(country="Ghana", admin1="Greater Accra")
+aoi = greenprio.area("accra_boundary.gpkg")
+aoi = greenprio.area(country="Ghana", admin1="Greater Accra")
 
 # 2. Connect to Earth Engine (only if imagery comes from there)
-pigi.gee.init(project="my-gee-project")
+greenprio.gee.init(project="my-gee-project")
 
 # 3. Choose year, season, bands
-lst = pigi.get_lst(aoi, year=2026, months=(1, 3))
-img = pigi.get_imagery(aoi, year=2026, months=(1, 3), source="hls",
+lst = greenprio.get_lst(aoi, year=2026, months=(1, 3))
+img = greenprio.get_imagery(aoi, year=2026, months=(1, 3), source="hls",
                        bands=["blue", "green", "red", "nir", "swir1", "swir2"])
 
 # 4a. Keep it in Earth Engine ...
-grid = pigi.make_grid(aoi, cell_size=100)
-grid = pigi.add_raster(grid, lst, name="lst")
+grid = greenprio.make_grid(aoi, cell_size=100)
+grid = greenprio.add_raster(grid, lst, name="lst")
 
 # 4b. ... or download it
-pigi.download(lst, "accra_lst_2026.tif", scale=30)
+greenprio.download(lst, "accra_lst_2026.tif", scale=30)
 
 # 5. Own images: just pass the path
-grid = pigi.add_raster(grid, "my_own_lst.tif", name="lst")
+grid = greenprio.add_raster(grid, "my_own_lst.tif", name="lst")
 ```
 
 Three ways in: **own files**, **Earth Engine in the cloud**, or **Earth Engine downloaded**. After that, every step is the same.
 
 ---
 
-## 🧩 3. Modules (src/pigi/) and what goes in each
+## 🧩 3. Modules (src/greenprio/) and what goes in each
 
 ### `__init__.py`
-The front door of the package. Holds the version number and decides which functions users can call directly as `pigi.make_grid(...)` instead of `pigi.grid.make_grid(...)`.
+The front door of the package. Holds the version number and decides which functions users can call directly as `greenprio.make_grid(...)` instead of `greenprio.grid.make_grid(...)`.
 
 ### `io.py` (reading and writing)
 | Function | Input | Output |
@@ -181,7 +181,7 @@ Final maps for publications stay in QGIS; `viz.py` is for quick checks.
 `class Pipeline` reads `config.yaml` (boundary, rasters, cell size, weights) and runs all steps in order: `Pipeline.from_yaml("config.yaml").run()`
 
 ### `cli.py` (command line)
-`pigi run config.yaml` from the terminal, without opening Python.
+`greenprio run config.yaml` from the terminal, without opening Python.
 
 ### `utils.py` (helpers)
 CRS checks, input validation, logging, small shared functions.
@@ -223,7 +223,7 @@ def make_grid(boundary, cell_size=100, crs=None, buffer=200, rule="centroid"):
 
     Examples
     --------
-    >>> grid = pigi.make_grid("accra_boundary.gpkg", cell_size=100)
+    >>> grid = greenprio.make_grid("accra_boundary.gpkg", cell_size=100)
     """
     ...
 ```
@@ -235,7 +235,7 @@ def make_grid(boundary, cell_size=100, crs=None, buffer=200, rule="centroid"):
 1. Write the thesis step in the notebook as a **function** (not loose cells).
 2. When it works, move the function into the right module (table above).
 3. Write one small test in `tests/test_<module>.py`.
-4. Call it from the notebook with `import pigi` (editable install picks up changes at once).
+4. Call it from the notebook with `import greenprio` (editable install picks up changes at once).
 5. Commit to GitHub; GitHub Actions runs the tests automatically.
 
 ---
