@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "heat2green"
+name = "greenprio"
 version = "0.0.1"
 description = "Grid-based urban heat analysis and green infrastructure prioritisation"
 readme = "README.md"

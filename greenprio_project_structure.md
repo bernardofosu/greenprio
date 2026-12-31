@@ -1,8 +1,8 @@
-# 🌿 heat2green: project structure and function plan
+# 🌿 greenprio: project structure and function plan
 
-Install name: `heat2green` (`pip install heat2green`)
+Install name: `greenprio` (`pip install greenprio`)
 Import name: `pigi` (`import pigi`), the same idea as scikit-learn and sklearn
-Folder: `D:\heat2green` (created directly on drive D)
+Folder: `D:\greenprio` (created directly on drive D)
 Created by: `create_package_structure.py` (safe to run again, never overwrites files)
 
 The package follows the MSc thesis (Greater Accra, 2016 to 2026), so each module matches a research question. New modules and functions can be added at any time.
@@ -12,7 +12,7 @@ The package follows the MSc thesis (Greater Accra, 2016 to 2026), so each module
 ## 📁 1. Folder tree
 
 ```
-heat2green/
+greenprio/
 ├── src/pigi/                 the package code (what users import)
 │   ├── __init__.py
 │   ├── io.py
@@ -37,7 +37,7 @@ heat2green/
 ├── data/sample/              small sample data so examples run fast
 ├── .github/workflows/        GitHub Actions (tests on every push)
 ├── pyproject.toml            package name, version, dependencies
-├── environment.yml           conda environment (heat2green-dev)
+├── environment.yml           conda environment (greenprio-dev)
 ├── mkdocs.yml                docs website settings
 ├── README.md                 front page on GitHub and PyPI
 ├── CHANGELOG.md              what changed in each version
@@ -115,7 +115,7 @@ The same area is used for the imagery, the grid and the clipping, so the whole w
 | `add_raster(grid, raster, name, stat="mean")` | grid + raster as a **file path or Earth Engine image** (LST, NDVI, population) | grid with a new column |
 | `add_class_share(grid, lulc_raster, name, class_value)` | grid + LULC map | grid with share of a class (e.g. built-up %) |
 
-### `gee.py` (Earth Engine connection and helpers, optional: `pip install heat2green[gee]`)
+### `gee.py` (Earth Engine connection and helpers, optional: `pip install greenprio[gee]`)
 | Function | Purpose |
 |---|---|
 | `init(project)` | sign in to Earth Engine once |
@@ -259,9 +259,9 @@ Each release: raise the version in `pyproject.toml`, add a line to `CHANGELOG.md
 
 ```bash
 python create_package_structure.py
-cd D:/heat2green
+cd D:/greenprio
 conda env create -f environment.yml
-conda activate heat2green-dev
+conda activate greenprio-dev
 pip install -e ".[dev,gee]"      # editable install with tests, docs and Earth Engine
 earthengine authenticate         # once, to connect your Google account
 pytest                           # run the tests

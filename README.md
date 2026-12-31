@@ -1,6 +1,6 @@
-# heat2green
+# greenprio
 
-Install with `pip install heat2green`, use with `import pigi`.
+Install with `pip install greenprio`, use with `import pigi`.
 
 Grid-based urban heat analysis and green infrastructure (GI) prioritisation.
 Built alongside my MSc thesis on Greater Accra, Ghana.
@@ -17,6 +17,6 @@ Built alongside my MSc thesis on Greater Accra, Ghana.
 ## Install (development)
 ```bash
 conda env create -f environment.yml
-conda activate heat2green-dev
+conda activate greenprio-dev
 pip install -e ".[dev,gee]"
 ```

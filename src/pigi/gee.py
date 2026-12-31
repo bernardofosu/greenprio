@@ -1,4 +1,4 @@
-"""Earth Engine connection and low-level helpers (optional: pip install heat2green[gee])."""
+"""Earth Engine connection and low-level helpers (optional: pip install greenprio[gee])."""
 
 # Planned functions:
 #   init(project)                     # sign in once

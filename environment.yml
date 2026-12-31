@@ -1,4 +1,4 @@
-name: heat2green-dev
+name: greenprio-dev
 channels:
   - conda-forge
 dependencies:
