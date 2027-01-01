@@ -5,7 +5,7 @@ Import name: `greenprio` (`import greenprio`), the same name as the install name
 Folder: `D:\greenprio` (created directly on drive D)
 Created by: `create_package_structure.py` (safe to run again, never overwrites files)
 
-The package follows the MSc thesis (Greater Accra, 2016 to 2026), so each module matches a research question. New modules and functions can be added at any time.
+The package prioritises where green infrastructure should go. Heat is the first hazard (from the MSc thesis, Greater Accra, 2016 to 2026), so the first modules follow the thesis research questions. Other hazards (e.g. flood) can be added later as new modules.
 
 ---
 
@@ -13,7 +13,7 @@ The package follows the MSc thesis (Greater Accra, 2016 to 2026), so each module
 
 ```
 greenprio/
-├── src/greenprio/                 the package code (what users import)
+├── src/greenprio/            the package code (what users import)
 │   ├── __init__.py
 │   ├── io.py
 │   ├── area.py
@@ -53,7 +53,7 @@ greenprio/
 import greenprio
 
 # 1. Study area: own file OR country / region name
-aoi = greenprio.area("accra_boundary.gpkg")
+aoi = greenprio.area("accra_boundary.gpkg", buffer=500)   # buffer in metres: 0, 100, 200, 500, 1000 ...
 aoi = greenprio.area(country="Ghana", admin1="Greater Accra")
 
 # 2. Connect to Earth Engine (only if imagery comes from there)
@@ -62,7 +62,7 @@ greenprio.gee.init(project="my-gee-project")
 # 3. Choose year, season, bands
 lst = greenprio.get_lst(aoi, year=2026, months=(1, 3))
 img = greenprio.get_imagery(aoi, year=2026, months=(1, 3), source="hls",
-                       bands=["blue", "green", "red", "nir", "swir1", "swir2"])
+                            bands=["blue", "green", "red", "nir", "swir1", "swir2"])
 
 # 4a. Keep it in Earth Engine ...
 grid = greenprio.make_grid(aoi, cell_size=100)
@@ -94,9 +94,9 @@ The front door of the package. Holds the version number and decides which functi
 ### `area.py` (study area, defined once and reused)
 | Function | Input | Output |
 |---|---|---|
-| `area(path_or_gdf=None, country=None, admin1=None, admin2=None, crs=None)` | GeoPackage, shapefile, GeoJSON, GeoDataFrame, or a country / region name (FAO GAUL in Earth Engine) | `Area` object with `.gdf` (local) and `.ee` (Earth Engine geometry) |
+| `area(path_or_gdf=None, country=None, admin1=None, admin2=None, crs=None, buffer=0)` | GeoPackage, shapefile, GeoJSON, GeoDataFrame, or a country / region name (FAO GAUL in Earth Engine) | `Area` object with `.gdf` (local) and `.ee` (Earth Engine geometry) |
 
-The same area is used for the imagery, the grid and the clipping, so the whole workflow stays consistent.
+The same area (with its buffer) is used for the imagery, the grid and the clipping, so the whole workflow stays consistent. The buffer lives here, not in `gee.py`, so it works for Earth Engine and for the user's own files.
 
 ### `data.py` (getting imagery)
 | Function | Purpose |
